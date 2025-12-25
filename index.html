@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فرشاة تجفيف الشعر المتطورة</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '1487313255701903');
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1487313255701903&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+body{
+    margin:0;
+    font-family:Tahoma, Arial;
+    background:#ffb6c1; /* بينك */
+    color:#000;
+}
+
+.container{
+    max-width:480px;
+    margin:auto;
+    padding:15px;
+}
+
+/* Slider */
+.slider{
+    position:relative;
+    height:320px;
+    overflow:hidden;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:0.6s;
+}
+.slide.active{opacity:1;}
+
+/* Sections */
+.badge{
+    background:#000;
+    color:#fff;
+    text-align:center;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.timer{
+    background:#fff;
+    text-align:center;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+.timer span{
+    color:#e6005c;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.price-box{
+    background:#fff;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    text-align:center;
+    font-size:18px;
+}
+
+.highlight{
+    color:#e6005c;
+    font-weight:bold;
+}
+
+.features{
+    background:#fff;
+    padding:15px;
+    border-radius:15px;
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+/* Form */
+form{
+    background:#fff;
+    padding:15px;
+    border-radius:15px;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#e6005c;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.free{
+    text-align:center;
+    margin-top:10px;
+    color:#009933;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Slider -->
+    <div class="slider">
+        <img src="image1.jpg" class="slide active">
+        <img src="image2.jpg" class="slide">
+        <img src="image3.jpg" class="slide">
+        <img src="image4.jpg" class="slide">
+    </div>
+
+    <div class="badge">عرض خاص لفترة محدودة</div>
+
+    <div class="timer">
+        ينتهي العرض خلال<br>
+        <span id="countdown">60:00</span>
+    </div>
+
+    <div class="price-box">
+        قطعة واحدة: <span class="highlight">99 درهم</span><br>
+        عرض قطعتين: <span class="highlight">169 درهم</span>
+    </div>
+
+    <div class="features">
+        ✔ فرشاة تجفيف وتصفيف 2 في 1<br>
+        ✔ تقنية الأيونات السالبة<br>
+        ✔ 3 درجات حرارة<br>
+        ✔ مناسبة لجميع أنواع الشعر
+    </div>
+
+    <form action="thankyou.html">
+        <input type="text" placeholder="الاسم بالكامل" required>
+        <input type="tel" placeholder="رقم الموبايل" required>
+        <input type="text" placeholder="العنوان بالتفصيل" required>
+
+        <select required>
+            <option value="">الإمارة</option>
+            <option>دبي</option>
+            <option>أبوظبي</option>
+            <option>الشارقة</option>
+            <option>عجمان</option>
+            <option>أم القيوين</option>
+            <option>رأس الخيمة</option>
+            <option>الفجيرة</option>
+        </select>
+
+        <select>
+            <option>قطعة واحدة - 99 درهم</option>
+            <option>قطعتين - 169 درهم</option>
+        </select>
+
+        <button type="submit">اطلبي الآن</button>
+
+        <div class="free">🚚 شحن مجاني داخل الإمارات</div>
+    </form>
+
+</div>
+
+<script>
+/* Countdown */
+let t = 3600;
+setInterval(()=>{
+    let m = Math.floor(t/60);
+    let s = t%60;
+    document.getElementById("countdown").innerHTML =
+        `${m}:${s<10?'0':''}${s}`;
+    if(t>0) t--;
+},1000);
+
+/* Slider */
+let slides = document.querySelectorAll(".slide");
+let i = 0;
+setInterval(()=>{
+    slides[i].classList.remove("active");
+    i = (i+1) % slides.length;
+    slides[i].classList.add("active");
+},3000);
+</script>
+
+</body>
+</html>
